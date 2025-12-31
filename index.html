@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Happy New Year Samira</title>
+
+
+
+<style>
+
+body{
+
+margin:0;
+
+font-family: Poppins, sans-serif;
+
+background:#ffd6e8;
+
+text-align:center;
+
+overflow:hidden;
+
+}
+
+
+
+h1,h2{
+
+color:#c70039;
+
+}
+
+
+
+button{
+
+padding:12px 25px;
+
+background:#ff2d75;
+
+border:none;
+
+color:white;
+
+font-size:18px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+}
+
+button:hover{background:#ff5c98;}
+
+
+
+.screen{display:none;}
+
+.active{display:block;}
+
+
+
+.letterBox{
+
+width:80%;
+
+margin:auto;
+
+background:white;
+
+padding:20px;
+
+border-radius:15px;
+
+box-shadow:0 0 30px pink;
+
+font-size:18px;
+
+color:#a0004c;
+
+}
+
+
+
+.gameBox{
+
+width:85%;
+
+height:70vh;
+
+background:white;
+
+margin:auto;
+
+border-radius:20px;
+
+box-shadow:0 0 30px pink;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+
+
+.heart{
+
+position:absolute;
+
+font-size:35px;
+
+cursor:pointer;
+
+animation:fall 3s linear forwards;
+
+}
+
+
+
+@keyframes fall{
+
+0%{top:-10%;}
+
+100%{top:95%;}
+
+}
+
+
+
+.fire{
+
+position:absolute;
+
+width:6px;
+
+height:6px;
+
+background:white;
+
+border-radius:50%;
+
+animation:boom 1s ease-out forwards;
+
+}
+
+@keyframes boom{
+
+0%{transform:scale(1);opacity:1;}
+
+100%{transform:scale(15);opacity:0;}
+
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<!-- Screen 1 -->
+
+<div id="home" class="screen active">
+
+<h1>🎆 Happy New Year My Love 🎆</h1>
+
+<h2>For My Queen Samira 💋🎀</h2>
+
+<button onclick="startCountdown()">Start Magic</button>
+
+</div>
+
+
+
+<!-- Countdown -->
+
+<div id="countScreen" class="screen">
+
+<h1>Romantic Countdown</h1>
+
+<h2 id="count">10</h2>
+
+</div>
+
+
+
+<!-- Main Love -->
+
+<div id="loveScreen" class="screen">
+
+<h1>Happy New Year Samira 💋🎀</h1>
+
+<div class="letterBox">
+
+My sweetest Samira… A new year begins and my only wish is YOU.
+
+Thank you for being my happiness, my heartbeat and my forever.
+
+May this year bring endless joy to you. I promise to love you more every day ❤️
+
+</div>
+
+<br>
+
+<button onclick="showLetters()">More Love Letters</button>
+
+<button onclick="openGames()">Romantic Games</button>
+
+</div>
+
+
+
+<!-- Letters -->
+
+<div id="letters" class="screen">
+
+<h1>Love Letters 💌</h1>
+
+<div class="letterBox">
+
+• I wish this year holds you closer to my heart forever ❤️<br><br>
+
+• You are my today, tomorrow and always 💞<br><br>
+
+• Every heartbeat whispers your name Samira 💋<br><br>
+
+• New Year Dream = You + Me + Forever ✨<br><br>
+
+• Thank you for existing… you are my miracle 🌸
+
+</div>
+
+<br>
+
+<button onclick="openGames()">Go To Games</button>
+
+</div>
+
+
+
+<!-- Game Menu -->
+
+<div id="gameMenu" class="screen">
+
+<h1>Romantic Mini Games 💘</h1>
+
+<button onclick="heartGame()">Heart Catch Game</button><br><br>
+
+<button onclick="tapGame()">Tap Love Game</button><br><br>
+
+<button onclick="destinyGame()">True Love Destiny</button><br><br>
+
+<button onclick="kissRain()">Kiss Rain</button>
+
+</div>
+
+
+
+<!-- Game Area -->
+
+<div id="gameArea" class="screen">
+
+<h2 id="gTitle"></h2>
+
+<div id="gameBox" class="gameBox"></div>
+
+<p id="gMsg"></p>
+
+<br>
+
+<button onclick="back()">Back</button>
+
+</div>
+
+
+
+<script>
+
+function show(id){
+
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+
+document.getElementById(id).classList.add("active");
+
+}
+
+
+
+/* FIREWORK */
+
+function fire(){
+
+let f=document.createElement("div");
+
+f.className="fire";
+
+f.style.left=Math.random()*innerWidth+"px";
+
+f.style.top=Math.random()*innerHeight+"px";
+
+document.body.appendChild(f);
+
+setTimeout(()=>f.remove(),900);
+
+}
+
+
+
+/* COUNTDOWN */
+
+function startCountdown(){
+
+show("countScreen");
+
+let c=10;
+
+let int=setInterval(()=>{
+
+document.getElementById("count").innerHTML=c;
+
+fire();
+
+c--;
+
+if(c<0){
+
+clearInterval(int);
+
+show("loveScreen");
+
+}
+
+},1000);
+
+}
+
+
+
+function showLetters(){show("letters")}
+
+function openGames(){show("gameMenu")}
+
+function back(){
+
+document.getElementById("gameBox").innerHTML="";
+
+show("gameMenu");
+
+}
+
+
+
+/* GAME 1 HEART CATCH */
+
+function heartGame(){
+
+show("gameArea");
+
+document.getElementById("gTitle").innerHTML="💗 Catch The Hearts 💗";
+
+document.getElementById("gMsg").innerHTML="Catch 10 hearts for love proof ❤️";
+
+
+
+let box=document.getElementById("gameBox");
+
+let score=0;
+
+let spawn=setInterval(()=>{
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*90+"%";
+
+h.onclick=function(){
+
+score++;
+
+this.remove();
+
+document.getElementById("gMsg").innerHTML="Score: "+score;
+
+if(score==10){
+
+document.getElementById("gMsg").innerHTML="I Love You Forever Samira 💋";
+
+clearInterval(spawn);
+
+}
+
+}
+
+box.appendChild(h);
+
+},600);
+
+}
+
+
+
+/* GAME 2 TAP GAME */
+
+function tapGame(){
+
+show("gameArea");
+
+document.getElementById("gTitle").innerHTML="💞 Tap Love 💞";
+
+document.getElementById("gMsg").innerHTML="Tap screen 15 times ❤️";
+
+let taps=0;
+
+
+
+let box=document.getElementById("gameBox");
+
+box.onclick=function(){
+
+taps++;
+
+if(taps==15){
+
+document.getElementById("gMsg").innerHTML="Your Love Is Real ❤️ Happy New Year Samira 💋";
+
+box.onclick=null;
+
+}
+
+}
+
+}
+
+
+
+/* GAME 3 DESTINY */
+
+function destinyGame(){
+
+show("gameArea");
+
+document.getElementById("gTitle").innerHTML="💍 True Love Destiny 💍";
+
+document.getElementById("gMsg").innerHTML="Checking destiny…";
+
+setTimeout(()=>{
+
+document.getElementById("gMsg").innerHTML="Destiny Says: You & Samira Forever 💞";
+
+},2000);
+
+}
+
+
+
+/* GAME 4 KISS RAIN */
+
+function kissRain(){
+
+show("gameArea");
+
+document.getElementById("gTitle").innerHTML="😘 Kiss Rain 😘";
+
+document.getElementById("gMsg").innerHTML="Raining kisses for Samira 💋";
+
+
+
+let box=document.getElementById("gameBox");
+
+let rain=setInterval(()=>{
+
+let k=document.createElement("div");
+
+k.className="heart";
+
+k.innerHTML="💋";
+
+k.style.left=Math.random()*90+"%";
+
+box.appendChild(k);
+
+},400);
+
+}
+
+</script>
+
+
+
+</body>
+
+</html>
